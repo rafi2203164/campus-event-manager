@@ -19,6 +19,6 @@ if repo.find_by_email(ADMIN_EMAIL) is None:
             "role": "admin",
         }
     )
-    print("Admin created:", ADMIN_EMAIL, "/", ADMIN_PASSWORD)
+    print("Admin created:", ADMIN_EMAIL)
 else:
     print("Admin already exists")
