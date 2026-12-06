@@ -5,7 +5,13 @@
   <form method="post">
     <label>Name <input type="text" name="name"></label>
     <label>Email <input type="email" name="email"></label>
-    <label>Password <input type="password" name="password"></label>
+    <label>Password (at least 8 characters) <input type="password" name="password"></label>
+    <label>I am a
+      <select name="role">
+        <option value="student">Student</option>
+        <option value="organizer">Organizer</option>
+      </select>
+    </label>
     <button type="submit">Register</button>
   </form>
 {% endblock %}
