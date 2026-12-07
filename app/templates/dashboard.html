@@ -3,4 +3,14 @@
 {% block content %}
   <h2>Dashboard</h2>
   <p>Hello, {{ session['user']['name'] }}. You are logged in as <b>{{ session['user']['role'] }}</b>.</p>
+  <ul>
+    <li><a href="{{ url_for('events.list_events') }}">Browse events</a></li>
+    {% if session['user']['role'] == 'organizer' %}
+      <li><a href="{{ url_for('events.create_event') }}">Create an event</a></li>
+      <li><a href="{{ url_for('events.my_events') }}">My events</a></li>
+    {% endif %}
+    {% if session['user']['role'] == 'admin' %}
+      <li><a href="{{ url_for('events.pending_events') }}">Events waiting for approval</a></li>
+    {% endif %}
+  </ul>
 {% endblock %}

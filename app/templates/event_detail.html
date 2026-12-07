@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+  <h2>{{ event.title }}</h2>
+  <p>Category: {{ event.category }}</p>
+  <p>Date: {{ event.event_date }}</p>
+  <p>Venue: {{ event.venue }}</p>
+  <p>Seats: {{ event.seats }}</p>
+  <p>Price: {{ event.price }}</p>
+  <p>Status: {{ event.status }}</p>
+  {% if is_owner and event.status != 'cancelled' %}
+    <a href="{{ url_for('events.edit_event', event_id=event.id) }}">Edit this event</a>
+  {% endif %}
+{% endblock %}
