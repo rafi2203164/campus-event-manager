@@ -3,7 +3,7 @@
 A small web app where students book campus events, organizers create them, and an admin approves them.
 Built for CSE 3206 (Software Engineering Sessional), Lab 6.
 
-Status: in progress
+Status: version 1.0
 
 ## Run
 ```
