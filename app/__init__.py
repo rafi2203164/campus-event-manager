@@ -12,12 +12,18 @@ def create_app(test_config=None):
     if test_config:
         app.config.update(test_config)
 
+    from app.repositories.event_repository import EventRepository
     from app.repositories.user_repository import UserRepository
-    from app.services.user_service import UserService
     from app.routes.auth import auth_bp
+    from app.routes.events import events_bp
+    from app.services.event_service import EventService
+    from app.services.user_service import UserService
 
-    user_repository = UserRepository(app.config["DATABASE"])
-    app.extensions["user_service"] = UserService(user_repository)
+    database = app.config["DATABASE"]
+    app.extensions["user_service"] = UserService(UserRepository(database))
+    app.extensions["event_service"] = EventService(EventRepository(database))
+
     app.register_blueprint(auth_bp)
+    app.register_blueprint(events_bp)
 
     return app

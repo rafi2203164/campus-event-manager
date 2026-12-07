@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My events{% endblock %}
+{% block content %}
+  <h2>My events</h2>
+  <p><a href="{{ url_for('events.create_event') }}">Create a new event</a></p>
+  {% if events %}
+    <table>
+      <tr><th>Title</th><th>Date</th><th>Seats</th><th>Status</th><th>Actions</th></tr>
+      {% for event in events %}
+        <tr>
+          <td><a href="{{ url_for('events.event_detail', event_id=event.id) }}">{{ event.title }}</a></td>
+          <td>{{ event.event_date }}</td>
+          <td>{{ event.seats }}</td>
+          <td>{{ event.status }}</td>
+          <td>
+            {% if event.status != 'cancelled' %}
+              <a href="{{ url_for('events.edit_event', event_id=event.id) }}">Edit</a>
+              <form class="inline" method="post" action="{{ url_for('events.cancel_event', event_id=event.id) }}">
+                <button type="submit">Cancel</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>You have no events yet.</p>
+  {% endif %}
+{% endblock %}

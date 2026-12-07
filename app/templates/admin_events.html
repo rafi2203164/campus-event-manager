@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Events waiting for approval{% endblock %}
+{% block content %}
+  <h2>Events waiting for approval</h2>
+  {% if events %}
+    <table>
+      <tr><th>Title</th><th>Date</th><th>Venue</th><th>Seats</th><th>Price</th><th>Actions</th></tr>
+      {% for event in events %}
+        <tr>
+          <td>{{ event.title }}</td>
+          <td>{{ event.event_date }}</td>
+          <td>{{ event.venue }}</td>
+          <td>{{ event.seats }}</td>
+          <td>{{ event.price }}</td>
+          <td>
+            <form class="inline" method="post" action="{{ url_for('events.approve_event', event_id=event.id) }}">
+              <button type="submit">Approve</button>
+            </form>
+            <form class="inline" method="post" action="{{ url_for('events.reject_event', event_id=event.id) }}">
+              <button type="submit">Reject</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No events are waiting.</p>
+  {% endif %}
+{% endblock %}

@@ -4,18 +4,24 @@
   <meta charset="utf-8">
   <title>{% block title %}Campus Event Manager{% endblock %}</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 720px; margin: 30px auto; padding: 0 16px; }
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 16px; }
     nav a { margin-right: 12px; }
     .message { background: #eef6ff; border: 1px solid #99c; padding: 8px; }
     label { display: block; margin-top: 10px; }
     input, select { padding: 6px; width: 100%; box-sizing: border-box; }
     button { margin-top: 14px; padding: 8px 16px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #bbb; padding: 6px; text-align: left; }
+    .inline { display: inline; }
+    .inline button { margin-top: 0; padding: 4px 10px; }
+    .card { border: 1px solid #bbb; padding: 10px; margin: 10px 0; }
   </style>
 </head>
 <body>
   <h1>Campus Event Manager</h1>
   <nav>
     <a href="{{ url_for('auth.index') }}">Home</a>
+    <a href="{{ url_for('events.list_events') }}">Events</a>
     {% if session.get('user') %}
       <a href="{{ url_for('auth.dashboard') }}">Dashboard</a>
       <a href="{{ url_for('auth.logout') }}">Logout ({{ session['user']['name'] }})</a>
