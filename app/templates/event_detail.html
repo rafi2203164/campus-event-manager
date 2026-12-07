@@ -5,10 +5,30 @@
   <p>Category: {{ event.category }}</p>
   <p>Date: {{ event.event_date }}</p>
   <p>Venue: {{ event.venue }}</p>
-  <p>Seats: {{ event.seats }}</p>
-  <p>Price: {{ event.price }}</p>
+  <p>Seats left: {{ seats_left }} of {{ event.seats }}</p>
+  <p>Base price: {{ event.price }}</p>
   <p>Status: {{ event.status }}</p>
+
   {% if is_owner and event.status != 'cancelled' %}
     <a href="{{ url_for('events.edit_event', event_id=event.id) }}">Edit this event</a>
+  {% endif %}
+
+  {% if event.status == 'approved' and session.get('user') and session['user']['role'] == 'student' %}
+    {% if seats_left > 0 %}
+      <h3>Book a ticket</h3>
+      <form method="post" action="{{ url_for('bookings.book_event', event_id=event.id) }}">
+        <label>Ticket type
+          <select name="ticket_type">
+            {% for name, price in ticket_options %}
+              <option value="{{ name }}">{{ name|capitalize }} ({{ price }})</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Coupon code (optional) <input type="text" name="coupon"></label>
+        <button type="submit">Book</button>
+      </form>
+    {% else %}
+      <p><b>This event is full.</b></p>
+    {% endif %}
   {% endif %}
 {% endblock %}

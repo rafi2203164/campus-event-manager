@@ -5,6 +5,10 @@
   <p>Hello, {{ session['user']['name'] }}. You are logged in as <b>{{ session['user']['role'] }}</b>.</p>
   <ul>
     <li><a href="{{ url_for('events.list_events') }}">Browse events</a></li>
+    <li><a href="{{ url_for('bookings.notifications') }}">Notifications</a></li>
+    {% if session['user']['role'] == 'student' %}
+      <li><a href="{{ url_for('bookings.my_bookings') }}">My bookings</a></li>
+    {% endif %}
     {% if session['user']['role'] == 'organizer' %}
       <li><a href="{{ url_for('events.create_event') }}">Create an event</a></li>
       <li><a href="{{ url_for('events.my_events') }}">My events</a></li>
