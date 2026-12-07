@@ -20,6 +20,7 @@ def create_app(test_config=None):
     from app.repositories.payment_repository import PaymentRepository
     from app.repositories.user_repository import UserRepository
     from app.routes.auth import auth_bp
+    from app.routes.api import api_bp
     from app.routes.bookings import bookings_bp
     from app.routes.events import events_bp
     from app.services.booking_service import BookingService
@@ -58,5 +59,10 @@ def create_app(test_config=None):
     app.register_blueprint(auth_bp)
     app.register_blueprint(events_bp)
     app.register_blueprint(bookings_bp)
+    app.register_blueprint(api_bp)
+
+    from flasgger import Swagger
+
+    Swagger(app)
 
     return app
