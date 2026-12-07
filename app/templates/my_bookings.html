@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+  <h2>My bookings</h2>
+  {% if bookings %}
+    <table>
+      <tr><th>Event</th><th>Date</th><th>Ticket</th><th>Price</th><th>Discount</th><th>Status</th><th>Action</th></tr>
+      {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.event_title }}</td>
+          <td>{{ booking.event_date }}</td>
+          <td>{{ booking.ticket_type }}</td>
+          <td>{{ booking.price }}</td>
+          <td>{{ booking.discount }}</td>
+          <td>{{ booking.status }}</td>
+          <td>
+            {% if booking.status == 'pending_payment' %}
+              <a href="{{ url_for('bookings.pay', booking_id=booking.id) }}">Pay</a>
+            {% endif %}
+            {% if booking.status in ('pending_payment', 'confirmed') %}
+              <form class="inline" method="post" action="{{ url_for('bookings.cancel_booking', booking_id=booking.id) }}">
+                <button type="submit">Cancel</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>You have no bookings yet. <a href="{{ url_for('events.list_events') }}">Browse events</a></p>
+  {% endif %}
+{% endblock %}

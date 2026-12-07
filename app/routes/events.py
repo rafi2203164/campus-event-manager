@@ -12,6 +12,7 @@ from flask import (
 
 from app.routes.decorators import role_required
 from app.services.event_service import CATEGORIES
+from app.services.tickets import TicketFactory
 
 events_bp = Blueprint("events", __name__)
 
@@ -58,8 +59,18 @@ def event_detail(event_id):
     if event["status"] != "approved" and not (is_owner or is_admin):
         abort(404)
 
+    seats_left = current_app.extensions["booking_service"].seats_left(event_id)
+    ticket_options = [
+        (name, TicketFactory.create(name).price(event["price"]))
+        for name in TicketFactory.available_types()
+    ]
     return render_template(
-        "event_detail.html", event=event, is_owner=is_owner, is_admin=is_admin
+        "event_detail.html",
+        event=event,
+        is_owner=is_owner,
+        is_admin=is_admin,
+        seats_left=seats_left,
+        ticket_options=ticket_options,
     )
 
 

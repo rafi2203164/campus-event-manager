@@ -24,6 +24,10 @@
     <a href="{{ url_for('events.list_events') }}">Events</a>
     {% if session.get('user') %}
       <a href="{{ url_for('auth.dashboard') }}">Dashboard</a>
+      {% if session['user']['role'] == 'student' %}
+        <a href="{{ url_for('bookings.my_bookings') }}">My bookings</a>
+      {% endif %}
+      <a href="{{ url_for('bookings.notifications') }}">Notifications</a>
       <a href="{{ url_for('auth.logout') }}">Logout ({{ session['user']['name'] }})</a>
     {% else %}
       <a href="{{ url_for('auth.register') }}">Register</a>

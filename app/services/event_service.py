@@ -5,8 +5,9 @@ FIELDS = ("title", "category", "event_date", "venue", "seats", "price")
 
 
 class EventService:
-    def __init__(self, repository):
+    def __init__(self, repository, publisher=None):
         self.repository = repository
+        self.publisher = publisher
 
     # ---------- creating and editing ----------
     def create_event(self, organizer_id, **data):
@@ -33,6 +34,8 @@ class EventService:
         if event["status"] == "cancelled":
             raise ValueError("Event is already cancelled")
         self.repository.update(event_id, {"status": "cancelled"})
+        event["status"] = "cancelled"
+        self._publish("event_cancelled", {"event": event})
 
     # ---------- admin review ----------
     def approve_event(self, event_id):
@@ -48,6 +51,8 @@ class EventService:
         if event["status"] != "pending":
             raise ValueError("Only pending events can be reviewed")
         self.repository.update(event_id, {"status": new_status})
+        event["status"] = new_status
+        self._publish("event_" + new_status, {"event": event})
 
     # ---------- reading ----------
     def get_event(self, event_id):
@@ -65,6 +70,10 @@ class EventService:
         return self.repository.search(status="pending")
 
     # ---------- helpers ----------
+    def _publish(self, name, payload):
+        if self.publisher is not None:
+            self.publisher.publish(name, payload)
+
     def _get_owned(self, organizer_id, event_id):
         event = self.repository.find_by_id(event_id)
         if event is None:

@@ -162,3 +162,37 @@ def test_list_public_asks_only_for_approved_events():
     repo.search.assert_called_once_with(
         status="approved", title="Tech", category="Seminar", event_date=None
     )
+
+
+# ---------- Observer: events are published ----------
+def make_service_with_publisher(event):
+    repo = Mock()
+    repo.find_by_id.return_value = event
+    publisher = Mock()
+    return EventService(repo, publisher), repo, publisher
+
+
+def test_approve_publishes_event_approved():
+    service, repo, publisher = make_service_with_publisher(make_event(status="pending"))
+
+    service.approve_event(1)
+
+    name, payload = publisher.publish.call_args[0]
+    assert name == "event_approved"
+    assert payload["event"]["status"] == "approved"
+
+
+def test_reject_publishes_event_rejected():
+    service, repo, publisher = make_service_with_publisher(make_event(status="pending"))
+
+    service.reject_event(1)
+
+    assert publisher.publish.call_args[0][0] == "event_rejected"
+
+
+def test_cancel_publishes_event_cancelled():
+    service, repo, publisher = make_service_with_publisher(make_event(status="approved"))
+
+    service.cancel_event(5, 1)
+
+    assert publisher.publish.call_args[0][0] == "event_cancelled"

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+  <h2>Payment</h2>
+  <p>Booking #{{ booking.id }} ({{ booking.ticket_type|capitalize }} ticket)</p>
+  <p>Discount: {{ booking.discount }}</p>
+  <p>Amount to pay: <b>{{ booking.price }}</b></p>
+  <form method="post">
+    {% if booking.price > 0 %}
+      <label>Card number (test: any 12+ digits; ending 0000 is declined)
+        <input type="text" name="card_number">
+      </label>
+    {% else %}
+      <p>This ticket is free. No card is needed.</p>
+    {% endif %}
+    <button type="submit">Pay and confirm</button>
+  </form>
+{% endblock %}

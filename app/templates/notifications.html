@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+  <h2>Notifications</h2>
+  {% if notifications %}
+    {% for item in notifications %}
+      <div class="card">{{ item.message }}</div>
+    {% endfor %}
+  {% else %}
+    <p>No notifications yet.</p>
+  {% endif %}
+{% endblock %}
